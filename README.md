@@ -5,7 +5,6 @@
 <p align="center"><strong><code>Building one commit at a time</code></strong></p>
 
 <p align="center">
-  <a href="https://github.com/alprooo?tab=repositories"><img src="./assets/repositories.png" alt="Browse my GitHub repositories" width="152"></a>
   <a href="https://linkedin.com/in/alfianrsa"><img src="./assets/linkedin.png" alt="Connect with me on LinkedIn" width="152"></a>
 </p>
 
