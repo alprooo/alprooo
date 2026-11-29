@@ -3,10 +3,16 @@ name: Metrics
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 1 * * *' # 09:00 in Asia/Kuala_Lumpur
   workflow_dispatch:
+
+concurrency:
+  group: profile-metrics-${{ github.ref }}
 
 jobs:
   github-metrics:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -34,3 +40,26 @@ jobs:
 
           output_action: commit
           filename: github-metrics.svg
+
+  profile-summary-cards:
+    # Let Metrics finish publishing before checking out the latest main.
+    needs: github-metrics
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          BRANCH_NAME: main
+          TIME_ZONE: Asia/Kuala_Lumpur
+          THEME: nord_dark
+          ANIMATION: rise
