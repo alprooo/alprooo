@@ -12,7 +12,6 @@ concurrency:
 
 jobs:
   github-metrics:
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     permissions:
       contents: write
